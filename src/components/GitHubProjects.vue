@@ -37,11 +37,11 @@ const repos = [
     link: 'https://github.com/FisumTeshome/Reciep_project'
   },
   {
-    name: 'MusicManager',
-    language: 'MERN',
-    description: 'Personal music management web app with recommendations, CRUD workflows, and a responsive user experience.',
+    name: 'Music App',
+    language: 'React / React Native / TS',
+    description: 'Cross-platform Spotify-style music streaming monorepo with a React web app (Vercel), React Native Expo mobile app, Express TypeScript API (Render), and Neon PostgreSQL.',
     stars: '24',
-    updated: '2w',
+    updated: 'Recent',
     link: 'https://github.com/FisumTeshome/MusicManager'
   },
   {
