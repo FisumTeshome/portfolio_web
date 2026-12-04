@@ -45,8 +45,21 @@
             </div>
 
             <div class="mt-6 flex flex-wrap gap-3">
-              <a :href="project.github" target="_blank" class="rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">GitHub</a>
-              <a :href="project.demo" target="_blank" class="rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-cyan-500/20 transition hover:translate-y-[-1px]">Live Demo</a>
+              <a :href="project.github" target="_blank" rel="noopener noreferrer" class="rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">GitHub</a>
+              <a :href="project.demo" target="_blank" rel="noopener noreferrer" class="rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-cyan-500/20 transition hover:translate-y-[-1px]">Live Demo</a>
+              <a
+                v-if="project.apkDownload"
+                :href="project.apkDownload"
+                :download="project.apkFilename || 'app.apk'"
+                class="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-200 shadow-lg shadow-emerald-500/10 transition hover:translate-y-[-1px] hover:border-emerald-300 hover:bg-emerald-500/20"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download Android APK</span>
+              </a>
             </div>
           </div>
         </div>
@@ -61,6 +74,7 @@ import assistiveImage from '../assets/AsistiveMob.png'
 import erpImage from '../assets/StockErp.png'
 import studentImage from '../assets/school_management.png'
 import musicImage from '../assets/musics.jpg'
+import musicAppApk from '../assets/MYmusic.apk'
 
 const projects = [
   {
@@ -120,19 +134,21 @@ const projects = [
     ]
   },
   {
-    title: 'Music Manager',
-    type: 'MERN Stack',
+    title: 'Music App',
+    type: 'React + React Native / Full-Stack',
     image: musicImage,
-    tags: ['MongoDB', 'Express', 'React', 'Node.js'],
-    description: 'A personal music management platform with authentication, recommendations, CRUD functionality, album handling, and a responsive UI for organized music management.',
+    tags: ['React', 'React Native', 'Expo', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Neon', 'Render', 'Vercel', 'Docker'],
+    description: 'A modern, Spotify-style cross-platform music streaming platform featuring a React web app and a React Native (Expo) mobile app synced through a unified TypeScript Express backend deployed on Render and a managed PostgreSQL database on Neon.',
     highlights: [
-      'Built with the MERN stack and responsive design principles.',
-      'Supports recommendation logic and structured music catalog management.',
-      'Improves personal library organization and user experience.',
-      'Shows end-to-end web application development skills.'
+      'Web App (React + Vite + TypeScript): Dark-first Spotify-inspired UI with Tailwind CSS, TanStack Query, Framer Motion, Web Audio visualizer, drag-to-reorder playlists, flavor filtering, and responsive playback — deployed on Vercel.',
+      'Mobile App (React Native + Expo): Cross-platform mobile companion synced with the same user accounts, queues, and playback state, supporting background playback, lock-screen controls, native gestures, and secure token storage (Android APK available below).',
+      'Backend API (Express + TypeScript on Render): Containerized Docker REST API with Swagger/OpenAPI docs, JWT + rotating refresh tokens, presigned direct uploads, ID3 metadata & cover extraction, and HTTP 206 Range audio streaming.',
+      'Database & Architecture (PostgreSQL on Neon): Managed Neon PostgreSQL with Prisma ORM, pg_trgm search indexing, repository-pattern dual-database support (Postgres & MongoDB), and a 100% unit-tested shared player-core engine across web and mobile.'
     ],
     github: 'https://github.com/FisumTeshome/MusicManager',
-    demo: 'https://musicmanager-eta.vercel.app/',
+    demo: 'https://web-ivory-kappa-tgejtrivxx.vercel.app/',
+    apkDownload: musicAppApk,
+    apkFilename: 'MusicApp.apk',
     contributions: []
   },
   {
