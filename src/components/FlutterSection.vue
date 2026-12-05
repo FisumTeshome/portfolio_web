@@ -61,10 +61,10 @@
 
 <script setup>
 const flutterApps = [
-  { icon: '🧠', title: 'Assistive Mobile App', description: 'AI-powered accessibility app for visually impaired users using computer vision and voice guidance.' },
+  { icon: '🧠', title: 'GuideSight (Assistive App)', description: 'Voice-first Flutter + Riverpod accessibility app with offline A* routing, live Render ONNX detection, and Hugging Face INT8 YOLOv8. APK ready to test in Projects.' },
   { icon: '🎵', title: 'Dexel Music App', description: 'Music-focused product with responsive UI and organized media interactions.' },
   { icon: '🛍️', title: 'Product Catalog App', description: 'App for product browsing, structured presentation, and user-friendly operations.' },
-  { icon: '🗺️', title: 'Maps & Vision', description: 'Applications using location and computer vision features for intelligent UX.' }
+  { icon: '🗺️', title: 'Maps & Vision', description: 'Offline OpenStreetMap A* routing, Kalman GPS + compass fusion, and monocular distance awareness.' }
 ]
 
 const reactNativeApps = [
@@ -74,6 +74,6 @@ const reactNativeApps = [
   { icon: '🔄', title: 'Offline First', description: 'Reliable local storage and synchronization for business continuity in low-connectivity environments.' }
 ]
 
-const flutterSkills = ['Flutter', 'Dart', 'Firebase', 'SQLite', 'Maps', 'Computer Vision', 'UI/UX', 'App Deployment']
+const flutterSkills = ['Flutter', 'Dart', 'Riverpod', 'ONNX / TFLite', 'OSM & A* Routing', 'Voice STT/TTS', 'TalkBack Accessibility', 'Android APK Builds']
 const reactNativeSkills = ['React Native', 'JavaScript', 'TypeScript', 'Expo', 'REST APIs', 'SQLite', 'Offline Sync', 'State Management', 'Native Modules', 'Navigation', 'Android Builds', 'Performance Optimization']
 </script>
