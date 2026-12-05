@@ -40,17 +40,17 @@
 <script setup>
 const workflow = [
   { label: 'Dataset', value: 'Collection & cleaning' },
-  { label: 'Annotation', value: 'Labeling & structure' },
-  { label: 'Training', value: 'CNN / YOLO workflows' },
-  { label: 'Fine-tuning', value: 'Optimization & tuning' },
-  { label: 'Evaluation', value: 'Metrics & testing' },
-  { label: 'Deployment', value: 'Inference & optimization' }
+  { label: 'Annotation', value: '84-class labeling' },
+  { label: 'Training', value: 'YOLOv8 & CNN pipelines' },
+  { label: 'Optimization', value: 'ONNX INT8 quantization' },
+  { label: 'Model Hub', value: 'Hugging Face hosting' },
+  { label: 'Deployment', value: 'Render Docker + Flask API' }
 ]
 
 const skills = [
-  { name: 'Computer Vision', level: 92 },
+  { name: 'Computer Vision & YOLOv8', level: 92 },
   { name: 'Deep Learning', level: 88 },
-  { name: 'YOLO & CNNs', level: 90 },
-  { name: 'PyTorch / TensorFlow', level: 84 }
+  { name: 'ONNX Runtime & Quantization', level: 90 },
+  { name: 'PyTorch / Hugging Face / Flask', level: 86 }
 ]
 </script>

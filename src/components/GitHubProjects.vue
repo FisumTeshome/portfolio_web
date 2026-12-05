@@ -53,12 +53,12 @@ const repos = [
     link: 'https://github.com/FisumTeshome/StudentInfo'
   },
   {
-    name: 'Assistive App',
-    language: 'Flutter',
-    description: 'Accessibility-focused mobile app for navigation assistance with computer vision and voice guidance.',
+    name: 'GuideSight (Assistive App)',
+    language: 'Flutter / Python / ONNX',
+    description: 'Voice-first assistive navigation app with offline A* routing, Kalman GPS, 4-tier hazard alerts, Hugging Face INT8 YOLOv8 weights, and Render Flask API.',
     stars: '31',
-    updated: '3w',
-    link: 'https://github.com/FisumTeshome'
+    updated: 'Recent',
+    link: 'https://github.com/FisumTeshome/AssistiveMobileAppForVisulyImpaired'
   }
 ]
 </script>

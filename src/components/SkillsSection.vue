@@ -31,7 +31,7 @@ const categories = [
   {
     title: 'AI & Computer Vision',
     icon: '🤖',
-    skills: ['Computer Vision', 'Deep Learning', 'CNN', 'YOLO', 'Image Processing', 'Object Detection', 'NLP', 'AI Solutions']
+    skills: ['Computer Vision', 'YOLOv8', 'ONNX Runtime', 'Hugging Face', 'Deep Learning', 'CNN', 'Object Detection', 'Pinhole Geometry']
   },
   {
     title: 'Data & Analytics',
@@ -41,17 +41,17 @@ const categories = [
   {
     title: 'Mobile & Product',
     icon: '📱',
-    skills: ['Flutter', 'React Native', 'Vue', 'JavaScript', 'TypeScript', 'Firebase', 'REST APIs', 'UI/UX']
+    skills: ['Flutter', 'Riverpod', 'React Native', 'Vue', 'TypeScript', 'OpenStreetMap', 'REST APIs', 'Accessibility UX']
   },
   {
     title: 'Backend & Systems',
     icon: '⚙️',
-    skills: ['Node.js', 'Python', 'Go', 'APIs', 'Architecture', 'Auth', 'Database Design', 'Cloud Services']
+    skills: ['Python', 'Flask', 'Node.js', 'Go', 'REST APIs', 'Auth', 'Database Design', 'Architecture']
   },
   {
     title: 'MLOps & Deployment',
     icon: '🚀',
-    skills: ['Docker', 'GitHub Actions', 'CI/CD', 'Model Deployment', 'Linux', 'Cloud', 'Monitoring', 'Automation']
+    skills: ['Docker', 'Render', 'Hugging Face Hub', 'INT8 Quantization', 'CI/CD', 'Linux', 'Vercel', 'Monitoring']
   },
   {
     title: 'Tools & Workflow',

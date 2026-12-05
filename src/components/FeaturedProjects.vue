@@ -11,7 +11,13 @@
     <div class="grid gap-8">
       <article v-for="project in projects" :key="project.title" data-aos="fade-up" class="group overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900/70 shadow-2xl shadow-slate-950/40">
         <div class="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
-          <div class="relative min-h-[260px] overflow-hidden">
+          <GuideSightPreview
+            v-if="project.interactivePreview"
+            :image="project.image"
+            :title="project.title"
+            :tags="project.tags"
+          />
+          <div v-else class="relative min-h-[260px] overflow-hidden">
             <img :src="project.image" :alt="project.title" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
             <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-900/30 to-transparent"></div>
             <div class="absolute bottom-5 left-5 flex flex-wrap gap-2">
@@ -29,7 +35,7 @@
 
             <div class="mt-6 space-y-3">
               <div v-for="item in project.highlights" :key="item" class="flex gap-3 text-sm text-slate-200">
-                <span class="mt-1.5 h-2 w-2 rounded-full bg-cyan-400"></span>
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-cyan-400"></span>
                 <span>{{ item }}</span>
               </div>
             </div>
@@ -38,7 +44,7 @@
               <div class="mb-3 text-xs uppercase tracking-[0.22em] text-cyan-300">My Contributions</div>
               <ul class="space-y-2 text-sm text-slate-300">
                 <li v-for="contribution in project.contributions" :key="contribution" class="flex gap-3">
-                  <span class="mt-1.5 h-2 w-2 rounded-full bg-violet-400"></span>
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-400"></span>
                   <span>{{ contribution }}</span>
                 </li>
               </ul>
@@ -46,7 +52,17 @@
 
             <div class="mt-6 flex flex-wrap gap-3">
               <a :href="project.github" target="_blank" rel="noopener noreferrer" class="rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">GitHub</a>
-              <a :href="project.demo" target="_blank" rel="noopener noreferrer" class="rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-cyan-500/20 transition hover:translate-y-[-1px]">Live Demo</a>
+              <a :href="project.demo" target="_blank" rel="noopener noreferrer" class="rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-cyan-500/20 transition hover:translate-y-[-1px]">{{ project.demoLabel || 'Live Demo' }}</a>
+              <a
+                v-for="link in project.extraLinks || []"
+                :key="link.label"
+                :href="link.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20"
+              >
+                {{ link.label }}
+              </a>
               <a
                 v-if="project.apkDownload"
                 :href="project.apkDownload"
@@ -58,9 +74,22 @@
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>Download Android APK</span>
+                <span>{{ project.apkButtonLabel || 'Download Android APK' }}</span>
+              </a>
+              <a
+                v-for="apk in project.apkVariants || []"
+                :key="apk.filename"
+                :href="apk.href"
+                :download="apk.filename"
+                class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-slate-950/70 px-3.5 py-2 text-xs font-medium text-emerald-200 transition hover:border-emerald-300 hover:bg-emerald-500/15"
+              >
+                <span>↓ {{ apk.label }}</span>
+                <span class="text-emerald-300/70">({{ apk.size }})</span>
               </a>
             </div>
+            <p v-if="project.apkNote" class="mt-3 text-xs leading-5 text-slate-400">
+              {{ project.apkNote }}
+            </p>
           </div>
         </div>
       </article>
@@ -69,12 +98,16 @@
 </template>
 
 <script setup>
+import GuideSightPreview from './GuideSightPreview.vue'
 import recipejoyImage from '../assets/recipejoy.png'
 import assistiveImage from '../assets/AsistiveMob.png'
 import erpImage from '../assets/StockErp.png'
 import studentImage from '../assets/school_management.png'
 import musicImage from '../assets/musics.jpg'
 import musicAppApk from '../assets/MYmusic.apk'
+import guideSightArm64Apk from '../assets/GuideSight-arm64-v8a.apk'
+import guideSightArmv7Apk from '../assets/GuideSight-armeabi-v7a.apk'
+import guideSightX86Apk from '../assets/GuideSight-x86_64.apk'
 
 const projects = [
   {
@@ -95,19 +128,33 @@ const projects = [
     contributions: []
   },
   {
-    title: 'Assistive Mobile App (Thesis)',
-    type: 'AI + Mobile',
+    title: 'GuideSight — Voice-First Assistive Mobile App (Thesis)',
+    type: 'Flutter + YOLOv8 / Render + HF',
     image: assistiveImage,
-    tags: ['Flutter', 'YOLOv8', 'Computer Vision', 'Accessibility'],
-    description: 'A smart navigation assistive application for visually impaired users that detects obstacles, identifies scenes, and provides voice-guided navigation support in real time.',
+    interactivePreview: true,
+    tags: ['Flutter', 'Riverpod', 'YOLOv8 (84-Class)', 'ONNX Runtime', 'Hugging Face', 'Flask', 'Render', 'Docker', 'Offline A*', 'Accessibility'],
+    description: 'A hands-free assistive navigation & real-time obstacle-awareness Flutter app for visually impaired users, powered by a fine-tuned 84-class YOLOv8 INT8 ONNX model hosted on Hugging Face and a containerized Flask inference server deployed live on Render.',
     highlights: [
-      'Object and obstacle detection using computer vision models.',
-      'Voice-guided instruction system for navigation assistance.',
-      'Real-time environmental awareness for safer movement.',
-      'Built with a practical human-centered design and model deployment workflow.'
+      'Fine-Tuned Model on Hugging Face: Quantized 84-class YOLOv8 (80 COCO + wall, stairs, street pole, door) to dynamic INT8 ONNX (43 MiB, ~206 MB peak RSS) hosted at fitstesh/yolo-finetuned.',
+      'Live Inference Server on Render: Containerized Flask + ONNX Runtime REST API (GET /health, POST /detect) computing monocular pinhole distances and bearings at assistivemobileappforvisulyimpaired.onrender.com.',
+      '100% Eyes-Free Voice & Offline Navigation: Fuzzy Levenshtein + Soundex POI matching, hardware volume-key confirmation, offline A* pedestrian routing (OpenStreetMap), and 2D Kalman GPS + compass fusion.',
+      '4-Tier Hazard Engine & Priority Speech: 1 m corridor scoring, near-object step/gyro dead-reckoning memory, clear-path angular gap guidance, stereo earcons, haptics, SOS, and built-in Demo Replay mode.',
+      'Safety & Accessibility Design: WCAG AAA high contrast & TalkBack semantics; engineered as a supplemental aid (never replaces a white cane or guide dog).'
     ],
-    github: 'https://github.com/FisumTeshome',
-    demo: 'https://github.com/FisumTeshome',
+    github: 'https://github.com/FisumTeshome/AssistiveMobileAppForVisulyImpaired',
+    demo: 'https://assistivemobileappforvisulyimpaired.onrender.com/health',
+    demoLabel: 'Live Render API',
+    extraLinks: [
+      { label: 'HF Model', href: 'https://huggingface.co/fitstesh/yolo-finetuned' }
+    ],
+    apkDownload: guideSightArm64Apk,
+    apkFilename: 'GuideSight-arm64-v8a.apk',
+    apkButtonLabel: 'Download Android APK (ARM64 · 33.6 MB)',
+    apkVariants: [
+      { label: 'ARMv7 (32-bit)', href: guideSightArmv7Apk, filename: 'GuideSight-armeabi-v7a.apk', size: '29.0 MB' },
+      { label: 'x86_64 (Emulator)', href: guideSightX86Apk, filename: 'GuideSight-x86_64.apk', size: '37.0 MB' }
+    ],
+    apkNote: 'Android 7.0+ · Use ARM64 for modern Android phones. First request to the Render free backend may take ~30s to wake; built-in Demo Replay mode works offline immediately.',
     contributions: []
   },
   {
