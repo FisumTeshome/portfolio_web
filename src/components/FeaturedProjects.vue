@@ -11,8 +11,12 @@
     <div class="grid gap-8">
       <article v-for="project in projects" :key="project.title" data-aos="fade-up" class="group overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900/70 shadow-2xl shadow-slate-950/40">
         <div class="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
+          <BazaarPreview
+            v-if="project.bazaarPreview"
+            :tags="project.tags"
+          />
           <GuideSightPreview
-            v-if="project.interactivePreview"
+            v-else-if="project.interactivePreview"
             :image="project.image"
             :title="project.title"
             :tags="project.tags"
@@ -98,18 +102,45 @@
 </template>
 
 <script setup>
+import BazaarPreview from './BazaarPreview.vue'
 import GuideSightPreview from './GuideSightPreview.vue'
 import recipejoyImage from '../assets/recipejoy.png'
 import assistiveImage from '../assets/AsistiveMob.png'
 import erpImage from '../assets/StockErp.png'
 import studentImage from '../assets/school_management.png'
 import musicImage from '../assets/musics.jpg'
+import bazaarApk from '../assets/Bazaar.apk'
 import musicAppApk from '../assets/MYmusic.apk'
 import guideSightArm64Apk from '../assets/GuideSight-arm64-v8a.apk'
 import guideSightArmv7Apk from '../assets/GuideSight-armeabi-v7a.apk'
 import guideSightX86Apk from '../assets/GuideSight-x86_64.apk'
 
 const projects = [
+  {
+    title: 'Bazaar — Cross-Platform Classifieds Marketplace (Web & Android)',
+    type: 'Flutter + FastAPI / Full-Stack',
+    bazaarPreview: true,
+    tags: ['Flutter (Web & Android)', 'Riverpod', 'go_router', 'Python 3.12', 'FastAPI', 'PostgreSQL (Neon)', 'WebSockets', 'Supabase Storage', 'Render', 'Vercel'],
+    description: 'A commercial-grade C2C classifieds marketplace built from a single Flutter codebase (serving Web on Vercel and an installable Android APK) backed by one Python 3.12 FastAPI + Neon PostgreSQL API on Render and Supabase object storage. Users browse & filter listings, post items via a 5-step dynamic wizard, reveal seller phone/WhatsApp contacts securely, and negotiate in real time.',
+    highlights: [
+      'Single Flutter Codebase (Web + Android): Adaptive Material 3 UI (mobile bottom NavigationBar vs. 1200 px desktop web navbar), Riverpod state, go_router deep links, Dio auto-refresh + Render cold-start banner, and English + Arabic RTL localization.',
+      'Real-Time Chat (WebSocket + REST Fallback): Persistent Postgres chat threads per (listing, buyer, seller) with typing indicators, read receipts, image & offer messages, exponential backoff reconnect, and block/report moderation.',
+      'Presigned Direct-to-Storage Media Pipeline: Client compresses photos before requesting signed PUT URLs directly to Supabase Storage; backend validates image magic bytes via Pillow and generates 480 px WebP thumbnails.',
+      'Full-Text, Fuzzy & Geospatial Search: PostgreSQL weighted TSVECTOR + pg_trgm trigram search, category-driven JSONB dynamic attributes, SQL Haversine nearest-distance sorting, and keyset cursor pagination.',
+      'Security & App-Store Compliance: Argon2id passwords, rotating refresh tokens with replay revocation, rate-limited anti-scraping contact reveal, in-app account deletion, Open Graph share links, and role-gated Admin console.'
+    ],
+    github: 'https://github.com/FisumTeshome/product_catalog',
+    demo: 'https://product-catalog-82ik.vercel.app/',
+    demoLabel: 'Live Web App',
+    extraLinks: [
+      { label: 'Live API Docs', href: 'https://bazaar-api1.onrender.com/docs' }
+    ],
+    apkDownload: bazaarApk,
+    apkFilename: 'Bazaar.apk',
+    apkButtonLabel: 'Download Android APK (64 MB)',
+    apkNote: 'Android 7.0+ (API 24+) · Connected live to Render + Neon + Supabase. Use built-in Demo quick-fill buttons on Sign In (maya.buyer@bazaar.demo / alex.seller@bazaar.demo / admin@bazaar.demo). Render free tier may take ~30–50s on cold start.',
+    contributions: []
+  },
   {
     title: 'RecipeJoy — Full-Stack Food Recipe & Community Platform',
     type: 'Nuxt 3 + Go / Full-Stack',

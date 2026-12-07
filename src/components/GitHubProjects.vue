@@ -29,6 +29,14 @@
 <script setup>
 const repos = [
   {
+    name: 'Bazaar Marketplace',
+    language: 'Flutter / FastAPI / Postgres',
+    description: 'Commercial-grade C2C classifieds marketplace (Web + Android APK) with Neon PostgreSQL full-text search, Supabase presigned uploads, and WebSocket chat.',
+    stars: '1',
+    updated: 'Live',
+    link: 'https://github.com/FisumTeshome/product_catalog'
+  },
+  {
     name: 'RecipeJoy',
     language: 'Nuxt 3 / Go',
     description: 'Full-stack food recipe & community platform with JWT auth, Go REST API, PostgreSQL, Hasura GraphQL, and Docker containerization.',
