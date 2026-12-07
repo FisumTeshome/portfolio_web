@@ -15,6 +15,10 @@
             v-if="project.bazaarPreview"
             :tags="project.tags"
           />
+          <MusicPreview
+            v-else-if="project.musicPreview"
+            :tags="project.tags"
+          />
           <GuideSightPreview
             v-else-if="project.interactivePreview"
             :image="project.image"
@@ -103,12 +107,12 @@
 
 <script setup>
 import BazaarPreview from './BazaarPreview.vue'
+import MusicPreview from './MusicPreview.vue'
 import GuideSightPreview from './GuideSightPreview.vue'
 import recipejoyImage from '../assets/recipejoy.png'
 import assistiveImage from '../assets/AsistiveMob.png'
 import erpImage from '../assets/StockErp.png'
 import studentImage from '../assets/school_management.png'
-import musicImage from '../assets/musics.jpg'
 import bazaarApk from '../assets/Bazaar.apk'
 import musicAppApk from '../assets/MYmusic.apk'
 import guideSightArm64Apk from '../assets/GuideSight-arm64-v8a.apk'
@@ -214,7 +218,7 @@ const projects = [
   {
     title: 'Music App',
     type: 'React + React Native / Full-Stack',
-    image: musicImage,
+    musicPreview: true,
     tags: ['React', 'React Native', 'Expo', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Neon', 'Render', 'Vercel', 'Docker'],
     description: 'A modern, Spotify-style cross-platform music streaming platform featuring a React web app and a React Native (Expo) mobile app synced through a unified TypeScript Express backend deployed on Render and a managed PostgreSQL database on Neon.',
     highlights: [
