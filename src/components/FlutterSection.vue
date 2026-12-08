@@ -63,7 +63,7 @@
 const flutterApps = [
   { icon: '🧠', title: 'GuideSight (Assistive App)', description: 'Voice-first Flutter + Riverpod accessibility app with offline A* routing, live Render ONNX detection, and Hugging Face INT8 YOLOv8. APK ready to test in Projects.' },
   { icon: '🎵', title: 'Dexel Music App', description: 'Music-focused product with responsive UI and organized media interactions.' },
-  { icon: '🛍️', title: 'Product Catalog App', description: 'App for product browsing, structured presentation, and user-friendly operations.' },
+  { icon: '🛍️', title: 'Bazaar Marketplace (Web & Android)', description: 'Full-stack C2C classifieds marketplace built with Riverpod, go_router, 5-step dynamic category forms, presigned S3 uploads, and real-time WebSocket chat. Web app & APK live in Projects.' },
   { icon: '🗺️', title: 'Maps & Vision', description: 'Offline OpenStreetMap A* routing, Kalman GPS + compass fusion, and monocular distance awareness.' }
 ]
 
@@ -74,6 +74,6 @@ const reactNativeApps = [
   { icon: '🔄', title: 'Offline First', description: 'Reliable local storage and synchronization for business continuity in low-connectivity environments.' }
 ]
 
-const flutterSkills = ['Flutter', 'Dart', 'Riverpod', 'ONNX / TFLite', 'OSM & A* Routing', 'Voice STT/TTS', 'TalkBack Accessibility', 'Android APK Builds']
+const flutterSkills = ['Flutter (Web & Mobile)', 'Dart', 'Riverpod', 'go_router', 'WebSockets', 'ONNX / TFLite', 'OSM & A* Routing', 'Android APK Builds']
 const reactNativeSkills = ['React Native', 'JavaScript', 'TypeScript', 'Expo', 'REST APIs', 'SQLite', 'Offline Sync', 'State Management', 'Native Modules', 'Navigation', 'Android Builds', 'Performance Optimization']
 </script>
